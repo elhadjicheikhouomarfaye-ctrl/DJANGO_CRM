@@ -1,0 +1,14 @@
+{% extends 'accounts/main.html' %}
+
+{% block title %}
+DJANGO CRM - DFE 2026
+{% endblock %}
+
+{% block content %}
+<div style="margin-left: 20px;">
+    <h1>Informations de : {{mymember.prenom}} {{mymember.nom}}</h1> <br>
+    <h3>{{mymember.email}}</h3><br>
+    <h3>{{mymember.adresse}}</h3><br>
+    <h3>{{mymember.telephone}}</h3>
+</div>
+{% endblock %}

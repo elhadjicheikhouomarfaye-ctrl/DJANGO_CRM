@@ -1,0 +1,51 @@
+{% load static %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark" style="font-size: 25px;">
+  <a class="navbar-brand" href="#" style="margin-left: 20px;"><img src="{% static '/images/logo_isep.png' %}" alt=""></a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  {% if user.is_authenticated %}
+    {% if user.is_staff %}
+      <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav">
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'home' %}">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="{% url 'logout' %}">Espace Admin</a>
+              </li>
+          </ul>
+      </div>
+    {% else %}
+      <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav">
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'home' %}">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="{% url 'logout' %}">Espace Membre</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link " href="{% url 'logout' %}">Supports partagés</a>
+              </li>
+          </ul>
+      </div>
+    {% endif %}  
+    <span style="color: aliceblue; margin-right: 10px;">Bonjour {{request.user}}, </span>
+    <a href="{% url 'logout' %}" style="margin-right: 20px;"><button class="btn btn-outline-light my-2 my-sm-0" type="submit">Logout</button></a>
+  
+  {% else %}
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link active" href="{% url 'home' %}">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link disabled">Dashboard</a>
+          </li>
+      </ul>
+    </div>
+    <a href="{% url 'login' %}" style="margin-right: 20px;"><button class="btn btn-outline-light my-2 my-sm-0" type="submit">Login</button></a>
+  
+  {% endif %}
+</nav>

@@ -1,0 +1,64 @@
+{% extends 'accounts/main.html' %}
+
+{% block title %}
+DJANGO CRM - DFE 2026
+{% endblock %}
+
+{% block content %}
+
+<div>
+
+    <div class="container" style="margin: 15px;">
+        <div class="row">
+            <div class="col">
+                <a href="{% url 'ajouter_membre' %}" class="btn btn-dark" style="font-size: 20px;">Ajouter membre</a>
+            </div>
+            <div class="col-md-auto">
+                <div class="dropdown">
+                
+                    <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="font-size: 20px;">
+                        Filières
+                    </button>
+                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                        <a class="dropdown-item" href="#">DFE</a>
+                        <a class="dropdown-item" href="#">DBE</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col col-lg-5">
+                <a href="{% url 'upload_fichier' %}" class="btn btn-dark" style="font-size: 20px;">Upload fichiers</a>
+            </div>
+        </div>
+    </div>
+
+    <div style="margin-left: 20px; font-size: 30px;">    
+
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                <th scope="col">#</th>
+                <th scope="col">Prénoms</th>
+                <th scope="col">Noms</th>
+                <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for membre in mymembers %}
+                    <tr>
+                        <th scope="row">{{membre.id}}</th>
+                        <td>{{membre.prenom}}</td>
+                        <td>{{membre.nom}}</td>
+                        <td>
+                            <a href="{% url 'details' membre.id %}" class="btn btn-sm btn-success me-1">Détails</a>
+                            <a href="{% url 'modifier' membre.id %}" class="btn btn-sm btn-warning me-1">Modifier</a>
+                            <a href="{% url 'supprimer' membre.id %}" class="btn btn-sm btn-danger me-1">Supprimer</a>
+                            <a href="{% url 'upload_fichier' %}" class="btn btn-sm btn-dark">Upload fichier</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

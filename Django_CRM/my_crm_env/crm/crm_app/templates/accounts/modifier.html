@@ -1,0 +1,17 @@
+{% extends 'accounts/main.html' %}
+
+{% block title %}
+DJANGO CRM - Modifier Membre
+{% endblock %}
+
+{% block content %}
+<div style="margin-left: 20px;">
+    <h1>Modifier le membre: {{ mymember.prenom }} {{ mymember.nom }}</h1>
+    <form action="" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ formulaire.as_p }}
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+        <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary">Annuler</a>
+    </form>
+</div>
+{% endblock %}
